@@ -11,14 +11,18 @@ import hero from './assets/image/hero.png'
 
 
 
-const API_BASE_URL = "https://api.themoviedb.org/3";
-const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+// TMDB requests go through a server-side proxy (Cloudflare Worker) that holds the
+// TMDB token. The proxy URL is public; no TMDB credential is used in the browser.
+const API_BASE_URL = (import.meta.env.VITE_TMDB_PROXY_URL || "").replace(/\/+$/, "");
+
+if (!API_BASE_URL) {
+  console.error("VITE_TMDB_PROXY_URL is not set; movie requests will fail.");
+}
 
 const API_OPTIONS = {
   method: "GET",
   headers: {
     accept: "application/json",
-    Authorization: `Bearer ${API_KEY}`,
   },
 };
 
@@ -55,7 +59,6 @@ const App = () => {
       }
 
 
-    console.log("API_KEY:", API_KEY ? "Loaded ✅" : "Missing ❌");
 
 
 

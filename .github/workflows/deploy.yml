@@ -32,7 +32,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_TMDB_API_KEY: ${{ secrets.VITE_TMDB_API_KEY }}
+          # Public URL of the Cloudflare Worker TMDB proxy (not a secret)
+          VITE_TMDB_PROXY_URL: https://throbbing-paper-8eba.zaynabshaltout718.workers.dev
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
